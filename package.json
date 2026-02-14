@@ -2,10 +2,14 @@
   "name": "claire-language",
   "displayName": "claire",
   "description": "Claire Language Support",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "license": "MIT",
   "icon": "media/icon.png",
   "publisher": "EXPERT-SOLUTIONS-SARL",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/expert-solutions-clariprint/claire-vscode"
+  },  
   "galleryBanner": {
     "color": "#1f2937"
   },
@@ -19,6 +23,7 @@
     "Programming Languages"
   ],
   "contributes": {
+
     "commands": [
       {
         "command": "claire.buildExec",
