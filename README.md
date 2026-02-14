@@ -1,41 +1,63 @@
 # Claire language support
 
-Support de la coloration syntaxique pour le langage Claire.
+Syntax highlighting support for the Claire language.
 
-## Fonctionnalités
+## Features
 
-- Coloration syntaxique Claire
-- Mise en évidence des chaînes, caractères et formats
-- Commande VS Code pour compiler le module
+- Claire syntax highlighting
+- Highlighting for strings, characters, and formats
+- VS Code commands to build and publish modules
+- Local or global Claire installation from VS Code
 
-## Modules Claire
+## Claire modules
 
-Si un dossier contient un fichier init.cl, il s’agit d’un module. Vous pouvez le compiler avec :
+If a folder contains an init.cl file, it is a module. You can build it with:
 
-- claire -cm pour produire un exécutable
-- claire -cl pour produire une bibliothèque
+- claire -cm to build an executable
+- claire -cl to build a library
 
-## Commande VS Code
+The VS Code commands search the nearest parent folder that contains init.cl.
 
-Palette de commandes :
+## VS Code commands
 
-- Claire: Build Exec
-	- Lance `claire -cm` dans le dossier du fichier actif.
+Command palette:
 
-## Prérequis
+- Claire: build module as executable
+  - Runs `claire -cm` in the module folder.
+- Claire: build module as library
+  - Runs `claire -cl` in the module folder.
+- Claire: publish module as library
+  - Runs `claire -publish` in the module folder.
+- Claire: install Claire (local)
+  - Downloads Claire, builds, and installs into `$HOME/.local`.
+  - Reminds you to add `$HOME/.local/bin` to PATH.
+- Claire: install Claire (global - all users)
+  - Downloads Claire, builds, and installs globally (prompts for `sudo`).
 
-Aucun.
+## Prerequisites
 
-## Paramètres
+- `curl`, `make`, `tar`, and a C build environment.
 
-Aucun paramètre spécifique.
+## Settings
 
-## Problèmes connus
+No specific settings.
 
-Aucun pour le moment.
+## Known issues
 
-## Notes de version
+None at the moment.
 
-### 0.1.0
+## Release notes
 
-Première version.
+### 0.0.1
+
+Initial release.
+
+### 0.0.2
+
+Minor updates.
+
+### 0.0.3
+
+- Add local and global Claire installation commands.
+- Find the nearest parent folder containing init.cl.
+- Add a command icon for the build exec command.
