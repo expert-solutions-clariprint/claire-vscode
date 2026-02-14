@@ -1,0 +1,933 @@
+{
+    "fileTypes": [
+        "cl"
+    ],
+    "scopeName": "source.claire",
+    "_firstLineMatch": "^#!.*\/(claire)",
+    "name": "claire",
+    "patterns": [
+        {
+            "include": "#shebang"
+        },
+        {
+            "include": "#definition"
+        },
+        {
+            "include": "#wcl"
+        },
+        {
+            "include": "#invalid"
+        },
+        {
+            "include": "#in_variable"
+        },
+        {
+            "include": "#in_variable"
+        },
+        {
+            "include": "#keyword"
+        },
+        {
+            "include": "#other_keyword"
+        },
+        {
+            "include": "#trace"
+        },
+        {
+            "include": "#comment"
+        },
+        {
+            "include": "#constant"
+        },
+        {
+            "include": "#printf"
+        },
+        {
+            "include": "#scanf"
+        },
+        {
+            "include": "#break"
+        },
+        {
+            "include": "#support"
+        },
+        {
+            "include": "#primitive"
+        },
+        {
+            "include": "#delimiter"
+        },
+        {
+            "include": "#ident"
+        }
+    ],
+    "repository": {
+        "break": {
+            "patterns": [
+                {
+                    "begin": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)(exists|forall|some)\\(\\s*(?![0-9])([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)(\\s+in\\s|\\s+in$|:)",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "keyword.control.cl"
+                        },
+                        "2": {
+                            "name": "variable.parameter.cl"
+                        },
+                        "3": {
+                            "name": "keyword.control.cl"
+                        }
+                    },
+                    "end": "\\)",
+                    "name": "entity.other.cl",
+                    "patterns": [
+                        {
+                            "include": "#wcl"
+                        },
+                        {
+                            "include": "#invalid"
+                        },
+                        {
+                            "include": "#in_variable"
+                        },
+                        {
+                            "include": "#keyword"
+                        },
+                        {
+                            "include": "#other_keyword"
+                        },
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#constant"
+                        },
+                        {
+                            "include": "#printf"
+                        },
+                        {
+                            "include": "#scanf"
+                        },
+                        {
+                            "include": "#break"
+                        },
+                        {
+                            "include": "#support"
+                        },
+                        {
+                            "include": "#primitive"
+                        },
+                        {
+                            "include": "#delimiter"
+                        },
+                        {
+                            "include": "#ident"
+                        }
+                    ]
+                }
+            ]
+        },
+        "comment": {
+            "patterns": [
+                {
+                    "begin": "\/\\*",
+                    "end": "\\*\/",
+                    "name": "comment.block.cl"
+                },
+                {
+                    "begin": "\/\/",
+                    "end": "$",
+                    "name": "comment.block.double-slash.cl"
+                },
+                {
+                    "begin": ";",
+                    "end": "$",
+                    "name": "comment.block.semicolon.cl"
+                }
+            ]
+        },
+        "constant": {
+            "patterns": [
+                {
+                    "match": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)(true|false|unknown|nil)(?=,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|$)",
+                    "name": "constant.language.cl"
+                }
+            ]
+        },
+        "definition": {
+            "patterns": [
+                {
+                    "begin": "\\[(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)\\(",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "entity.name.function.cl"
+                        }
+                    },
+                    "end": "\\]",
+                    "name": "meta.function.cl",
+                    "patterns": [
+                        {
+                            "captures": {
+                                "1": {
+                                    "name": "keyword.control.cl"
+                                },
+                                "2": {
+                                    "name": "entity.name.type.cl"
+                                }
+                            },
+                            "match": "(?<=\\))\\s*(:)\\s*(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)"
+                        },
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#invalid"
+                        },
+                        {
+                            "include": "#class_property"
+                        },
+                        {
+                            "include": "#in_variable"
+                        },
+                        {
+                            "include": "#keyword"
+                        },
+                        {
+                            "include": "#other_keyword"
+                        },
+                        {
+                            "include": "#parameter"
+                        },
+                        {
+                            "include": "#support"
+                        },
+                        {
+                            "include": "#primitive"
+                        },
+                        {
+                            "include": "#delimiter"
+                        },
+                        {
+                            "include": "#ident"
+                        }
+                    ]
+                },
+                {
+                    "begin": "(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)(\\[\\s*(?![0-9])([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)(\\s*,\\s*(?![0-9])([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+))+\\s*\\])?\\s+(<:)\\s+(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)\\s*\\(",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "entity.name.class.cl"
+                        },
+                        "4": {
+                            "name": "variable.parameter.cl"
+                        },
+                        "5": {
+                            "name": "delimiter.cl"
+                        },
+                        "6": {
+                            "name": "variable.parameter.cl"
+                        },
+                        "7": {
+                            "name": "keyword.control.cl"
+                        },
+                        "8": {
+                            "name": "entity.other.inherited-class.cl"
+                        }
+                    },
+                    "end": "\\)",
+                    "name": "meta.class.cl",
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#invalid"
+                        },
+                        {
+                            "include": "#class_property"
+                        },
+                        {
+                            "include": "#in_variable"
+                        },
+                        {
+                            "include": "#keyword"
+                        },
+                        {
+                            "include": "#other_keyword"
+                        },
+                        {
+                            "include": "#parameter"
+                        },
+                        {
+                            "include": "#support"
+                        },
+                        {
+                            "include": "#primitive"
+                        },
+                        {
+                            "include": "#delimiter"
+                        },
+                        {
+                            "include": "#ident"
+                        }
+                    ]
+                },
+                {
+                    "captures": {
+                        "1": {
+                            "name": "entity.name.class.cl"
+                        },
+                        "4": {
+                            "name": "variable.parameter.cl"
+                        },
+                        "5": {
+                            "name": "delimiter.cl"
+                        },
+                        "6": {
+                            "name": "variable.parameter.cl"
+                        },
+                        "7": {
+                            "name": "keyword.control.cl"
+                        },
+                        "8": {
+                            "name": "entity.other.inherited-class.cl"
+                        }
+                    },
+                    "match": "(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)(\\[\\s*(?![0-9])([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)(\\s*,\\s*(?![0-9])([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+))+\\s*\\])?\\s+(<:)\\s+(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)",
+                    "name": "meta.class.cl"
+                },
+                {
+                    "begin": "^(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)\\s+(::)\\s+",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "entity.name.constant.cl"
+                        },
+                        "3": {
+                            "name": "keyword.control.cl"
+                        }
+                    },
+                    "end": "($)",
+                    "name": "meta.constant.cl",
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#invalid"
+                        },
+                        {
+                            "include": "#in_variable"
+                        },
+                        {
+                            "include": "#keyword"
+                        },
+                        {
+                            "include": "#other_keyword"
+                        },
+                        {
+                            "include": "#constant"
+                        },
+                        {
+                            "include": "#printf"
+                        },
+                        {
+                            "include": "#scanf"
+                        },
+                        {
+                            "include": "#break"
+                        },
+                        {
+                            "include": "#support"
+                        },
+                        {
+                            "include": "#primitive"
+                        },
+                        {
+                            "include": "#delimiter"
+                        },
+                        {
+                            "include": "#ident"
+                        }
+                    ]
+                },
+                {
+                    "begin": "(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)\\[\\s*(?![0-9])([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)(:)",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "entity.name.table.cl"
+                        },
+                        "3": {
+                            "name": "variable.parameter.cl"
+                        },
+                        "4": {
+                            "name": "keyword.control.cl"
+                        }
+                    },
+                    "end": "\\]\\s+(:)",
+                    "endCaptures": {
+                        "1": {
+                            "name": "keyword.control.cl"
+                        }
+                    },
+                    "name": "meta.table.cl",
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#invalid"
+                        },
+                        {
+                            "include": "#in_variable"
+                        },
+                        {
+                            "include": "#keyword"
+                        },
+                        {
+                            "include": "#other_keyword"
+                        },
+                        {
+                            "include": "#parameter"
+                        },
+                        {
+                            "include": "#support"
+                        },
+                        {
+                            "include": "#primitive"
+                        },
+                        {
+                            "include": "#delimiter"
+                        },
+                        {
+                            "include": "#ident"
+                        }
+                    ]
+                },
+                {
+                    "captures": {
+                        "1": {
+                            "name": "entity.name.function.cl"
+                        },
+                        "3": {
+                            "name": "entity.name.type.cl"
+                        },
+                        "5": {
+                            "name": "keyword.control.cl"
+                        }
+                    },
+                    "match": "(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)\\(\\s*\\)\\s*(?::\\s*(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+))?\\s+((-|=)>)(?!=)",
+                    "name": "meta.function.cl"
+                },
+                {
+                    "begin": "(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'<>&_~=`]+)\\(\\s*(?![0-9])([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+) (:)",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "entity.name.function.cl"
+                        },
+                        "3": {
+                            "name": "variable.parameter.cl"
+                        },
+                        "4": {
+                            "name": "keyword.control.cl"
+                        }
+                    },
+                    "end": "(^|\\s+)(?::\\s*(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+))?\\s*((=|-)>)(\\s+|$)",
+                    "endCaptures": {
+                        "2": {
+                            "name": "entity.name.type.cl"
+                        },
+                        "4": {
+                            "name": "keyword.control.cl"
+                        }
+                    },
+                    "name": "meta.function.cl",
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#invalid"
+                        },
+                        {
+                            "include": "#in_variable"
+                        },
+                        {
+                            "include": "#keyword"
+                        },
+                        {
+                            "include": "#other_keyword"
+                        },
+                        {
+                            "include": "#parameter"
+                        },
+                        {
+                            "include": "#support"
+                        },
+                        {
+                            "include": "#primitive"
+                        },
+                        {
+                            "include": "#delimiter"
+                        },
+                        {
+                            "include": "#ident"
+                        }
+                    ]
+                }
+            ]
+        },
+        "delimiter": {
+            "patterns": [
+                {
+                    "beginCaptures": {
+                        "1": {
+                            "name": "paren.delimiter.cl"
+                        }
+                    },
+                    "match": ",|\\||(\\()|\\)|\\[|\\]|{|}",
+                    "name": "delimiter.cl"
+                }
+            ]
+        },
+        "formater": {
+            "patterns": [
+                {
+                    "begin": "\"",
+                    "end": "\"",
+                    "name": "string.quoted.double.formater.cl",
+                    "patterns": [
+                        {
+                            "include": "#tilda"
+                        },
+                        {
+                            "include": "#string_escaped_char"
+                        }
+                    ]
+                }
+            ]
+        },
+        "ident": {
+            "patterns": [
+                {
+                    "captures": {
+                        "1": {
+                            "name": "entity.name.namespace.cl"
+                        },
+                        "2": {
+                            "name": "ident.cl"
+                        }
+                    },
+                    "match": "(?![0-9])((?:[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)+)([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)",
+                    "name": "ident.cl"
+                },
+                {
+                    "match": "(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)",
+                    "name": "ident.cl"
+                }
+            ]
+        },
+        "in_variable": {
+            "patterns": [
+                {
+                    "captures": {
+                        "1": {
+                            "name": "delimiter.cl"
+                        },
+                        "2": {
+                            "name": "variable.parameter.cl"
+                        },
+                        "3": {
+                            "name": "keyword.control.cl"
+                        }
+                    },
+                    "match": "({)\\s*(?![0-9])([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)(\\s+in\\s|\\s+in$|:)",
+                    "name": "variable.in.cl"
+                },
+                {
+                    "captures": {
+                        "1": {
+                            "name": "keyword.control.cl"
+                        },
+                        "2": {
+                            "name": "variable.parameter.cl"
+                        },
+                        "3": {
+                            "name": "keyword.control.cl"
+                        }
+                    },
+                    "match": "(\\|\\s*|(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)for\\s+)(?![0-9])([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)(\\s+in\\s|\\s+in$|:)",
+                    "name": "variable.in.cl"
+                }
+            ]
+        },
+        "invalid": {
+            "patterns": [
+                {
+                    "match": "[0-9][0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+[a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]",
+                    "name": "invalid.ident.cl"
+                },
+                {
+                    "match": "\\|\\||&&",
+                    "name": "invalid.operator.cl"
+                },
+                {
+                    "match": "(,|\\||&)\\s*(\\)|\\}|\\]|,)",
+                    "name": "invalid.separation.cl"
+                },
+                {
+                    "match": "#(?!if|\/)",
+                    "name": "invalid.sharp.cl"
+                }
+            ]
+        },
+        "keyword": {
+            "patterns": [
+                {
+                    "match": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)(break|branch|by|ffor|in|for|while|if|else|let|when|try|catch|until|#if|:|::|<:|case|as|(n|N)one|\\->|=>|&|\\||string|interger|integer|float)(?=,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|$)",
+                    "name": "keyword.control.cl"
+                }
+            ]
+        },
+        "other_keyword": {
+            "patterns": [
+                {
+                    "match": ":|\\.",
+                    "name": "keyword.control.cl"
+                }
+            ]
+        },
+        "parameter": {
+            "patterns": [
+                {
+                    "captures": {
+                        "1": {
+                            "name": "delimiter.cl"
+                        },
+                        "2": {
+                            "name": "keyword.control.cl"
+                        }
+                    },
+                    "match": "(,)\\s*(?![0-9])[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+(:)",
+                    "name": "variable.parameter.cl"
+                }
+            ]
+        },
+        "class_property": {
+            "patterns": [
+                {
+                    "captures": {
+                        "1": {
+                            "name": "variable.parameter.cl"
+                        },
+                        "2": {
+                            "name": "keyword.control.cl"
+                        },
+                        "3": {
+                            "name": "entity.name.type.cl"
+                        }
+                    },
+                    "match": "(?<=^|,|\\(|\\s)(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)\\s*(:)\\s*(?![0-9])(([0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)",
+                    "name": "variable.property.cl"
+                }
+            ]
+        },
+        "primitive": {
+            "patterns": [
+                {
+                    "begin": "\"",
+                    "end": "\"",
+                    "name": "string.quoted.double.cl",
+                    "patterns": [
+                        {
+                            "include": "#tilda"
+                        },
+                        {
+                            "include": "#string_escaped_char"
+                        }
+                    ]
+                },
+                {
+                    "match": "'([^'\\\\]|\\\\.)'",
+                    "name": "constant.character.cl"
+                },
+                {
+                    "match": "#\/.",
+                    "name": "constant.character.escape.cl"
+                },
+                {
+                    "match": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)((\\\\(x|X)[0-9a-fA-F]*)|((\\+|-)?(([0-9]+\\.?[0-9]*)|(\\.[0-9]+))((e|E)(\\+|-)?[0-9]+)?))(?=,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|$)",
+                    "name": "constant.numeric.cl"
+                }
+            ]
+        },
+        "printf": {
+            "patterns": [
+                {
+                    "begin": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)(printf|error|trace)\\(",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "keyword.control.printf.cl"
+                        }
+                    },
+                    "end": "\\)",
+                    "name": "entity.other.printf.cl",
+                    "patterns": [
+                        {
+                            "include": "#formater"
+                        },
+                        {
+                            "include": "#trace"
+                        },
+                        {
+                            "include": "#wcl"
+                        },
+                        {
+                            "include": "#invalid"
+                        },
+                        {
+                            "include": "#in_variable"
+                        },
+                        {
+                            "include": "#keyword"
+                        },
+                        {
+                            "include": "#other_keyword"
+                        },
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#constant"
+                        },
+                        {
+                            "include": "#printf"
+                        },
+                        {
+                            "include": "#scanf"
+                        },
+                        {
+                            "include": "#break"
+                        },
+                        {
+                            "include": "#support"
+                        },
+                        {
+                            "include": "#primitive"
+                        },
+                        {
+                            "include": "#delimiter"
+                        },
+                        {
+                            "include": "#ident"
+                        }
+                    ]
+                }
+            ]
+        },
+        "scanf": {
+            "patterns": [
+                {
+                    "begin": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)(scanf)\\(",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "keyword.control.printf.cl"
+                        }
+                    },
+                    "end": "\\)",
+                    "name": "entity.other.scanf.cl",
+                    "patterns": [
+                        {
+                            "include": "#scanf_formater"
+                        },
+                        {
+                            "include": "#wcl"
+                        },
+                        {
+                            "include": "#invalid"
+                        },
+                        {
+                            "include": "#in_variable"
+                        },
+                        {
+                            "include": "#keyword"
+                        },
+                        {
+                            "include": "#other_keyword"
+                        },
+                        {
+                            "include": "#trace"
+                        },
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#constant"
+                        },
+                        {
+                            "include": "#printf"
+                        },
+                        {
+                            "include": "#scanf"
+                        },
+                        {
+                            "include": "#break"
+                        },
+                        {
+                            "include": "#support"
+                        },
+                        {
+                            "include": "#primitive"
+                        },
+                        {
+                            "include": "#delimiter"
+                        },
+                        {
+                            "include": "#ident"
+                        }
+                    ]
+                }
+            ]
+        },
+        "scanf_escape": {
+            "patterns": [
+                {
+                    "match": "%.",
+                    "name": "constant.character.scanf_espace.cl"
+                }
+            ]
+        },
+        "scanf_formater": {
+            "patterns": [
+                {
+                    "begin": "(^\\s*|,\\s*)\"",
+                    "end": "\"",
+                    "name": "string.quoted.double.formater.cl",
+                    "patterns": [
+                        {
+                            "include": "#scanf_tilda"
+                        },
+                        {
+                            "include": "#scanf_var"
+                        },
+                        {
+                            "include": "#scanf_escape"
+                        },
+                        {
+                            "include": "#scanf_operator"
+                        },
+                        {
+                            "include": "#string_escaped_char"
+                        }
+                    ]
+                }
+            ]
+        },
+        "scanf_operator": {
+            "patterns": [
+                {
+                    "match": ":\\{.+,.*\\}|:\\(|\\(|\\)|\\[|\\]|\\||\\*|\\+|\\?",
+                    "name": "operator.scanf.cl"
+                }
+            ]
+        },
+        "scanf_tilda": {
+            "patterns": [
+                {
+                    "match": "~(A|S|I|B)",
+                    "name": "constant.character.tilda.cl"
+                }
+            ]
+        },
+        "scanf_var": {
+            "patterns": [
+                {
+                    "match": "(:?(\\$(~|[0-9]*>?)({|\\[)[a-zA-Z~+\\-%$*!?&_][0-9a-zA-Z~+\\-%$*!?'&_]*(}|\\])|\\$(~|[0-9]*>?).))|(@({|\\[)[a-zA-Z~+\\-%$*!?&_][0-9a-zA-Z~+\\-%$*!?'&_]*(}|\\])|@.)",
+                    "name": "variable.name.scanf.cl"
+                }
+            ]
+        },
+        "shebang": {
+            "patterns": [
+                {
+                    "match": "#!.*$",
+                    "name": "comment.block.cl"
+                }
+            ]
+        },
+        "string_escaped_char": {
+            "patterns": [
+                {
+                    "match": "\\\\(\\\\|[abefnrtv'\"?]|[0-3]\\d{,2}|[4-7]\\d?|x[a-zA-Z~0-9]+)",
+                    "name": "constant.character.escape.cl"
+                },
+                {
+                    "match": "\\\\.",
+                    "name": "invalid.illegal.unknown-escape.cl"
+                }
+            ]
+        },
+        "support": {
+            "patterns": [
+                {
+                    "match": "<|>",
+                    "name": "support.function.cl"
+                },
+                {
+                    "match": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|>|<)(integer|object|primitive|import|string|array|system_object|function|freeable_object|port|collection|table|bag|listargs|tuple|thing|system_thing|method|exception|error|char|relation|operation|filter|subtype|system_error|environment|unbound_symbol|keyword|ephemeral_object|lambda|general_error|read_slot_error|range_error|selector_error|return_error|global_variable|contradiction|pretty_printer|much_too_far|Call|Type|Union|Interval|Param|Reference|Definition|Defobj|Defclass|Defmethod|Defarray|Defrule|Defvar|signal_handler|process_status|char\\*|device|Collect|Image|null_port|blob|descriptor|disk_file|pipe|socket|listener|buffer|List|line_buffer|line_counter|byte_counter|clob|invalid_option_argument|serialize_context|unserialize_context|Instruction|Basic_instruction|Variable|Vardef|Complex_instruction|Instruction_with_var|Control_structure|Handle|Call\\*|Call\\+|Call_wcl|Princ_wcl|Assign|Call_array|Gassign|And|Or|Quote|Optimized_instruction|Call_method|Call_method1|Call_method2|Call_slot|Lselect|Call_table|Update|Super|Cast|Return|If|Do|Let|When|Let\\+|Let\\*|Iteration|For|Select|Exists|Case|While|Construct|Tuple|Set|Array|Printf|Error|Branch|Macro|Trace|Assert|Defclaire|delimiter|reserved_keyword|meta_reader|PRcount|elport|class|set|list|symbol|module|property|restriction|slot|any|type|float|void|boolean)(?=,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|$|>|<)",
+                    "name": "support.class.cl"
+                },
+                {
+                    "match": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|>|<)(isa|name|sname|comment|slots|superclass|subclass|ancestors|reified|descendents|instances|params|code|ident\\?|formula|domain|range|selector|restrictions|inverse|module\\!|body|if_write|store\\?|multivalued\\?|arg|value|functional|precedence|parts|part_of|made_of|source|uses|inline\\?|verbose|exception\\!|trace\\!|step\\!|spy\\!|close|abstract|final|default|open|ephemeral|cout|ctrace|commit0|world\\?|world_id|contain\\?|version|external|copy|=|insensitive=|slot_get|%|hash|add_slot|sort\\!|add_method|delete|add|add\\!|cons|make_list|make_table|add\\*|\/\\+|nth\\+|nth\\-|cdr|shrink|\\^|set\\!|list\\!|\\.\\.|\\-\\-\\?|length|of|nth_get|nth_put|array\\!|princ|color_princ|self_print|integer\\!|substring|get|nth|nth=|begin|end|defined|gensym|\\-|mod|\/|\\^2|char\\!|string\\!|make_string|random|random\\!|\\*|&|float\\!|&lt;|&lt;=|&gt;|&gt;=|use_as_output|set_index|get_index|put|c_princ|mem|stat|stack_apply|fastcall|funcall|store|choice|backtrack|commit|size|end_of_string|apply|finite\\?|release|@|print|member\\?|cast\\!|&lt;&lt;|symbol\\!|boolean\\!|date\\!|empty|free\\!|prefree\\!|find\\?|bin\\!|hex\\!|fread|fwrite|freadline|freadwrite|prealloc_set|prealloc_list|color|alpha\\?|lower\\?|upper\\?|upper|lower|space\\?|digit\\?|replace|occurrence|find|rfind|ltrim|rtrim|trim|left|right|reverse|explode|explode_wildcard|ding|cerror|setenv|environ|setcwd|pwd|maxenv|isenv\\?|url_encode|url_decode|mime_decode|mime_encode|encode64|decode64|unescape|escape|timer\\!|elapsed|sleep|setlocale|getlocale|make_date|make_time|strftime|diff_time|date_add|now|uptime|uid|tzset|match_wildcard\\?|entries|entry|isdir\\?|isfile\\?|unlink|mkdir|rmdir|chmod|link|symlink|fcopy|fmove|fsize|fchanged|fmodified|faccessed|fmode|realpath|flock|funlock|islocked\\?|getuid|getpid|getppid|cfork|forked|kill|run\\?|wait|process\\!|sys_name|sys_node_name|sys_release|sys_version|sys_machine|sys_arch|sys_compiler|sys_compiler_version|find_which|multi\\?|join|methods|\\+|identical\\?|factor\\?|divide\\?|Id|pair_1|pair_2|invert|domain\\!|class\\!|owner|check_in|format|contradiction\\!|vars|dimension|execute|debug|eval_message|eval|call|dload|gc|time_get|time_set|time_show|print_in_string|not|make_function|externC|shell|getenv|exit|last|rmlast|car|sort|difference|member|get_value|tuple\\!|Uall|unique\\?|the|new|sqrt|make_array|make_set|get_symbol|time_read|make_copy_list|log|signal|raise|sigprocmask|sigsetmask|sigpending|sigblock|sigunblock|sigsuspend|setitimer|getitimer|waitpid|set_color|mtformat|strffloat|set_user|putc|flush|eof\\?|fopen|target|filter\\!|close_target\\!|remain_to_read|getc|unget|line_buffer\\!|fskip|get_filter|null\\!|blob\\!|shutdown|set_length|reverser\\!|buffer\\!|reset_buffer|written_bytes|read_bytes|byte_counter\\!|written_lines|read_lines|line_counter\\!|select\\?|gethostname|client\\!|server\\!|linger|accept|socketpair|line_offset|prev_line_offset|fork|forker\\?|forked\\?|reopen|popen|bqexpand|tan|cos|sin|acos|asin|atan|tanh|cosh|sinh|fclose|chroot|clob\\!|sizeof|filepos|setfilepos|setfileend|readable\\?|writable\\?|read\\!|write\\!|char\\*\\!|shell_expand|self_eval|read|inlineok\\?|hold\\?|write|range_is_wrong|add_value|known\\?|unknown\\?|erase|set_range|put_store|showstatus|safe|overflow\\?|diet\\?|main|but|\\|glb|reify|args|on_trace|&lt;=2|\/\\-|\\!=|&gt;&gt;|and|or|U|less\\?|min|max|meet|inherit\\?|apply_self_print|short_enough|kill\\!|preread|pair|on_fork|on_forked|arg1|arg2|\\-\\-|=type\\?|traceTtry\\?|beforeTtry|afterTtry|otherTtry|SIG_DFL|SIG_IGN|SIG_EXT|eof_port\\?|read_port|unget_port|write_port|flush_port|close_port|option_respond|option_parsed|option_begin_parse|option_usage|on_option_error|option_push|option_test|option_pop|option_continue\\?|option_start_loop|toplevel_only\\?|serialize|unserialize|serialize_context\\!|unserialize_context\\!|var|pretty_print|substitution|printl|echo|self_html|breakpoint|iterate|Iterate|traceTfor\\?|beforeTfor|afterTfor|macroexpand|extract_item|function\\!|complete|reified\\?|bit_vector|&lt;\\-|eval_rule|interface|show|readblock|load|sload|eload|PRget|PRlook|PRdepends|PRshow|PRtime|PRcounter|use_module|inspect_loop|get_from_integer|dump_stack|nl2br|fopen_source|add_wcl|inspect|known\\!|register|pretty_show|load_wcl|s_test|optimize\\?|home|env|naming|libraries|loading\\?|class2file\\?|greedy\\?|libraries_dir|headers_dir|options|headers|debug\\?|active\\?|safety|c_type|c_code|c_gc|c_interface|c_test|compile)(?=,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|$|>|<)",
+                    "name": "support.function.cl"
+                }
+            ]
+        },
+        "tilda": {
+            "patterns": [
+                {
+                    "match": "~(A|S|I)",
+                    "name": "constant.character.tilda.cl"
+                }
+            ]
+        },
+        "trace": {
+            "patterns": [
+                {
+                    "begin": "\/\/\\[",
+                    "end": "\/\/|($)",
+                    "name": "comment.line.trace.cl",
+                    "patterns": [
+                        {
+                            "match": "~(S|A)",
+                            "name": "constant.character.trace.formater.cl"
+                        }
+                    ]
+                }
+            ]
+        },
+        "wcl": {
+            "patterns": [
+                {
+                    "begin": "(\\?>)",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "keywor d.control.wcl.cl"
+                        }
+                    },
+                    "end": "(<\\?)",
+                    "endCaptures": {
+                        "1": {
+                            "name": "keyword.control.wcl.cl"
+                        }
+                    },
+                    "name": "entity.other.wcl.cl",
+                    "patterns": [
+                        {
+                            "include": "text.html.basic"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "uuid": "DDE6A323-8C90-43DD-B881-D1652950375D"
+}

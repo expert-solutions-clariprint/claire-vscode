@@ -1,0 +1,4 @@
+node_modules
+*.vsix
+.token
+.DS_Store
