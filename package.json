@@ -1,0 +1,70 @@
+{
+  "name": "claire-language",
+  "displayName": "claire",
+  "description": "Claire Language Support",
+  "version": "0.0.2",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "publisher": "EXPERT-SOLUTIONS-SARL",
+  "galleryBanner": {
+    "color": "#1f2937"
+  },
+  "main": "./extension.js",
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "activationEvents": [
+  ],
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claire.buildExec",
+        "title": "Claire: build module as executable",
+        "icon": "media/icon.png"
+      },
+      {
+        "command": "claire.buildLib",
+        "title": "Claire: build module as library"
+      },
+      {
+        "command": "claire.publishLib",
+        "title": "Claire: publish module as library"
+      },
+      {
+        "command": "claire.install",
+        "title": "Claire: install Claire (local)"
+      },
+      {
+        "command": "claire.installGlobal",
+        "title": "Claire: install Claire (global - all users)"
+      },
+      {
+        "command": "claire.installToolkit",
+        "title": "Claire: install Claire Toolkit"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "claire.buildExec",
+          "when": "resourceLangId == claire",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "languages": [{
+      "id": "claire",
+      "aliases": ["Claire", "claire"],
+      "extensions": [".cl",".wcl"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "claire",
+      "scopeName": "source.claire",
+      "path": "./syntaxes/claire.tmLanguage.json"
+    }]
+  }
+}
