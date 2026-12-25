@@ -27,6 +27,34 @@ If a folder contains an init.cl file, it is a module. You can build it with:
 
 The VS Code commands search the nearest parent folder that contains init.cl.
 
+## Claire projects (claire.project.json)
+
+A project can be described by a `claire.project.json` file at its root. The
+`Claire: build project` command finds the nearest project file in the parent
+folders, exports the declared environment variables and builds every module in
+order (stopping on the first failure). The file is validated and autocompleted
+by the extension.
+
+```json
+{
+  "env": {
+    "CLAIRE_HOME": "/opt/claire"
+  },
+  "command-options": "-s 8 0",
+  "modules": [
+    { "name": "myModule" },
+    { "name": "myLib", "path": "libs/myLib", "lib": true }
+  ]
+}
+```
+
+- `env`: environment variables exported before the build.
+- `command-options`: extra options passed to `claire` for every module.
+- `modules`: modules to build, in order.
+  - `name`: module name (required).
+  - `path`: module directory relative to the project file (defaults to `name`).
+  - `lib`: build as a library (`-cls -ov -publish`) instead of an executable (`-cm`).
+
 ## VS Code commands
 
 Command palette:
@@ -86,3 +114,10 @@ Minor updates.
 - Add local and global Claire installation commands.
 - Find the nearest parent folder containing init.cl.
 - Add a command icon for the build exec command.
+
+### 0.0.4
+
+- Add `Claire: build project` command and JSON schema for `claire.project.json`.
+- Update Claire installation to v3.8.0 and install the local binary in `$HOME/.local/bin`.
+- Improve grammar highlighting and shell quoting, stop project builds on first failure.
+- Add website, documentation and installation links.
