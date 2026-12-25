@@ -49,6 +49,10 @@
       {
         "command": "claire.installToolkit",
         "title": "Claire: install Claire Toolkit"
+      },
+      {
+        "command": "claire.buildProject",
+        "title": "Claire: build project"
       }
     ],
     "menus": {
