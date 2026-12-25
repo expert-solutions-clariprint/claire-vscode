@@ -6,7 +6,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
-- None
+- Improve the Publish workflow: check tag/version consistency, package a single versioned VSIX, publish it via `--packagePath`, create a GitHub Release with the VSIX, and add a manual `publish` input.
 
 ## [v0.1.2]
 

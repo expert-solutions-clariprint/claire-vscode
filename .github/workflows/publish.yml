@@ -5,26 +5,63 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the current package.json version to the VS Code Marketplace"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Read package version
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Check tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          tag="${TAG#v}"
+          if [ "$tag" != "${{ steps.version.outputs.version }}" ]; then
+            echo "::error::Tag v${tag} does not match package.json version ${{ steps.version.outputs.version }}. Bump package.json or retag."
+            exit 1
+          fi
       - name: Run tests
         run: npm test
+      - name: Package VSIX
+        run: npx --yes @vscode/vsce package --no-dependencies --out "claire-language-${{ steps.version.outputs.version }}.vsix"
       - name: Publish to VS Code Marketplace
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: npx --yes @vscode/vsce publish --no-dependencies -p "$VSCE_PAT"
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish == true
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      - name: Package VSIX
-        run: npx --yes @vscode/vsce package --no-dependencies
+        run: |
+          if [ -z "$VSCE_PAT" ]; then
+            echo "::error::Missing VSCE_PAT repository secret (Azure DevOps PAT with Marketplace > Manage scope)."
+            exit 1
+          fi
+          npx --yes @vscode/vsce publish --no-dependencies --skip-duplicate --packagePath "claire-language-${{ steps.version.outputs.version }}.vsix" -p "$VSCE_PAT"
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "claire-language-${{ steps.version.outputs.version }}.vsix"
+          generate_release_notes: true
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
         with:
-          name: vsix
-          path: "*.vsix"
+          name: claire-language-vsix
+          path: "claire-language-${{ steps.version.outputs.version }}.vsix"

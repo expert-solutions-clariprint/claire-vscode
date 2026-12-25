@@ -113,6 +113,27 @@ Snippet prefixes are only triggers and are replaced when the snippet is inserted
 
 - `claire.executablePath` (default: `claire`): path or command name of the Claire executable used to run, build and publish modules (for example `/Users/me/.local/bin/claire`).
 
+## Publishing a release
+
+Releases are published by the GitHub Actions workflow `.github/workflows/publish.yml`.
+
+Prerequisite: add a `VSCE_PAT` repository secret containing an Azure DevOps Personal Access Token with the **Marketplace > Manage** scope for the `EXPERT-SOLUTIONS-SARL` publisher.
+
+1. Update `CHANGELOG.md` and `README.md`.
+2. Bump the version and push a tag matching `package.json`:
+
+```sh
+npm version patch --no-git-tag-version
+git add package.json CHANGELOG.md README.md
+git commit -m "release: v0.1.3"
+git tag v0.1.3
+git push origin main v0.1.3
+```
+
+The workflow checks that the tag matches `package.json`, runs the tests, packages a single `.vsix`, publishes it to the VS Code Marketplace, creates a GitHub Release with the `.vsix` attached, and uploads the `.vsix` as a workflow artifact.
+
+You can also run the workflow manually (Actions → Publish → Run workflow): tick `publish` to publish the current `package.json` version to the Marketplace without creating a tag; otherwise it only runs the tests and packages the `.vsix`.
+
 ## Known issues
 
 None at the moment.
