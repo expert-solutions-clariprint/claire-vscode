@@ -109,7 +109,7 @@ Type one of the following prefixes in a `.cl` file and press `Tab`:
 
 ## Settings
 
-No specific settings.
+- `claire.executablePath` (default: `claire`): path or command name of the Claire executable used to run, build and publish modules (for example `/Users/me/.local/bin/claire`).
 
 ## Known issues
 
@@ -145,3 +145,8 @@ Minor updates.
 - Implement `Claire: install Claire Toolkit` (clones ClaireToolKit).
 - Check prerequisites before installing Claire; wrap the install script in `bash -c`.
 - Refactor pure logic into `lib/claire.js`, add unit tests and a GitHub Actions CI workflow.
+
+### 0.1.1
+
+- Add `claire.executablePath` setting to use a custom Claire executable.
+- Add extension integration tests and a GitHub Actions publish workflow.

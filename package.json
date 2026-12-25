@@ -2,7 +2,7 @@
   "name": "claire-language",
   "displayName": "claire",
   "description": "Claire Language Support",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "icon": "media/icon.png",
   "publisher": "EXPERT-SOLUTIONS-SARL",
@@ -128,6 +128,16 @@
     "snippets": [{
       "language": "claire",
       "path": "./snippets/claire.json"
-    }]
+    }],
+    "configuration": {
+      "title": "Claire",
+      "properties": {
+        "claire.executablePath": {
+          "type": "string",
+          "default": "claire",
+          "description": "Path or command name of the Claire executable used to run, build and publish modules."
+        }
+      }
+    }
   }
 }

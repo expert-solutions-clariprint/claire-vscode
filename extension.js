@@ -5,11 +5,21 @@ const fs = require("fs");
 const {
   CLAIRE_TOOLKIT_REPO,
   shellQuote,
+  formatCommand,
   findModuleFolder,
   findProjectFile,
   buildProjectScript,
   getInstallScript,
 } = require("./lib/claire");
+
+function getClaireCommand() {
+  const configured = vscode.workspace
+    .getConfiguration("claire")
+    .get("executablePath", "claire");
+  return typeof configured === "string" && configured.trim()
+    ? configured.trim()
+    : "claire";
+}
 
 function getStartFolder(uri) {
   if (uri && typeof uri.fsPath === "string") {
@@ -52,7 +62,7 @@ function runClaireInTerminal(folderPath, args) {
     cwd: folderPath,
   });
   terminal.show();
-  terminal.sendText(`claire ${args}`, true);
+  terminal.sendText(`${formatCommand(getClaireCommand())} ${args}`, true);
 }
 
 function runInstall(global) {
@@ -280,7 +290,9 @@ function activate(context) {
         const project = JSON.parse(projectContent);
         const projectDir = path.dirname(projectFilePath);
         // Chain commands with && so the build stops on the first failure.
-        const script = buildProjectScript(project, projectDir);
+        const script = buildProjectScript(project, projectDir, {
+          claireCommand: getClaireCommand(),
+        });
 
         const terminal = vscode.window.createTerminal({
           name: "Claire Build Project",

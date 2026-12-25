@@ -8,6 +8,7 @@ const { spawnSync } = require("child_process");
 const {
   CLAIRE_VERSION,
   shellQuote,
+  formatCommand,
   getReleaseUrl,
   findParentFile,
   findModuleFolder,
@@ -24,6 +25,12 @@ test("shellQuote escapes single quotes", () => {
   assert.equal(shellQuote("simple"), "'simple'");
   assert.equal(shellQuote("a'b"), "'a'\\''b'");
   assert.equal(shellQuote("a b $HOME"), "'a b $HOME'");
+});
+
+test("formatCommand quotes only when needed", () => {
+  assert.equal(formatCommand("claire"), "claire");
+  assert.equal(formatCommand("/usr/local/bin/claire"), "/usr/local/bin/claire");
+  assert.equal(formatCommand("/opt/my claire/claire"), "'/opt/my claire/claire'");
 });
 
 test("getReleaseUrl uses the configured version", () => {
@@ -68,10 +75,22 @@ test("buildProjectScript chains env, cd and claire commands", () => {
       "export FOO='a'\\''b $HOME'",
       "export BAR='x y'",
       "cd '/tmp/my project/app'",
-      "claire -s 8 0 -cm ",
+      "claire -s 8 0 -cm",
       "cd '/tmp/my project/libs/myLib'",
       "claire -s 8 0 -cls -ov -publish",
     ].join(" && ")
+  );
+});
+
+test("buildProjectScript supports a custom claire executable", () => {
+  const script = buildProjectScript(
+    { modules: [{ name: "app" }] },
+    "/tmp/project",
+    { claireCommand: "/opt/my claire/claire" }
+  );
+  assert.equal(
+    script,
+    "cd '/tmp/project/app' && '/opt/my claire/claire' -cm"
   );
 });
 

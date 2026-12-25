@@ -8,6 +8,11 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 - None
 
+## [v0.1.1]
+
+- Add `claire.executablePath` setting to use a custom Claire executable.
+- Add extension integration tests and a GitHub Actions publish workflow.
+
 ## [v0.1.0]
 
 - Add `Claire: run current file` command and Explorer context menus.
