@@ -96,7 +96,7 @@ function activate(context) {
     terminal.sendText(
       [
         "set -e",
-        "url='https://github.com/expert-solutions-clariprint/Claire/releases/download/v3.7.8/xlclaire-v3.7.8.tgz'",
+        "url='https://github.com/expert-solutions-clariprint/Claire/releases/download/v3.8.0/xlclaire-v3.8.0.tgz'",
         "workdir=$(mktemp -d)",
         "cd \"$workdir\"",
         "curl -fL \"$url\" -o claire.tgz",
@@ -125,7 +125,7 @@ function activate(context) {
     terminal.sendText(
       [
         "set -e",
-        "url='https://github.com/expert-solutions-clariprint/Claire/releases/download/v3.7.8/xlclaire-v3.7.8.tgz'",
+        "url='https://github.com/expert-solutions-clariprint/Claire/releases/download/v3.8.0/xlclaire-v3.8.0.tgz'",
         "workdir=$(mktemp -d)",
         "cd \"$workdir\"",
         "curl -fL \"$url\" -o claire.tgz",

@@ -1,6 +1,15 @@
 # Claire language support
 
-Syntax highlighting support for the Claire language.
+Syntax highlighting and tooling support for the Claire language.
+
+## Links
+
+- **Official website:** [claire-language.com](https://claire-language.com/)
+- **Documentation / manual:** [claire-language.com/manual](https://claire-language.com/manual/)
+- **Download / install Claire:** [Claire releases](https://github.com/expert-solutions-clariprint/Claire/releases/latest)
+- **Source code:** [github.com/expert-solutions-clariprint/Claire](https://github.com/expert-solutions-clariprint/Claire)
+- **VS Code extension repository:** [github.com/expert-solutions-clariprint/claire-vscode](https://github.com/expert-solutions-clariprint/claire-vscode)
+- **ClaireToolKit modules:** [github.com/expert-solutions-clariprint/ClaireToolKit](https://github.com/expert-solutions-clariprint/ClaireToolKit)
 
 ## Features
 
@@ -33,6 +42,22 @@ Command palette:
   - Reminds you to add `$HOME/.local/bin` to PATH.
 - Claire: install Claire (global - all users)
   - Downloads Claire, builds, and installs globally (prompts for `sudo`).
+- Claire: build project
+  - Builds the modules declared in the nearest parent `claire.project.json` (supports `env`, `modules`, `command-options`, `lib`).
+
+## Installing Claire manually
+
+Download the latest release from GitHub: [Claire releases](https://github.com/expert-solutions-clariprint/Claire/releases/latest) (currently `v3.8.0`, `xlclaire-v3.8.0.tgz`).
+
+Quick start from [claire-language.com](https://claire-language.com/):
+
+```sh
+curl -LO https://github.com/expert-solutions-clariprint/Claire/releases/download/v3.8.0/xlclaire-v3.8.0.tgz
+tar -xzf xlclaire-v3.8.0.tgz && cd xlclaire-v3.8.0
+./configure && make
+sudo make install   # installs the claire command in /usr/local/bin
+claire
+```
 
 ## Prerequisites
 
