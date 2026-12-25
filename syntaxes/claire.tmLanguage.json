@@ -148,7 +148,7 @@
         "constant": {
             "patterns": [
                 {
-                    "match": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)(true|false|unknown|nil)(?=,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|$)",
+                    "match": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)(true|false|nil)(?=,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|$)",
                     "name": "constant.language.cl"
                 }
             ]
@@ -508,6 +508,10 @@
         "ident": {
             "patterns": [
                 {
+                    "match": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)(?![0-9])((?:[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+\\/)*[0-9a-zA-Z\\+\\-%\\$\\*\\!\\?'&_~=`]+)(?=\\s*\\()",
+                    "name": "entity.name.function.cl"
+                },
+                {
                     "captures": {
                         "1": {
                             "name": "entity.name.namespace.cl"
@@ -582,7 +586,7 @@
         "keyword": {
             "patterns": [
                 {
-                    "match": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)(break|branch|by|ffor|in|for|while|if|else|let|when|try|catch|until|#if|:|::|<:|case|as|(n|N)one|\\->|=>|&|\\||string|interger|integer|float)(?=,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|$)",
+                    "match": "(?<=^|,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.)(break|branch|by|ffor|in|for|while|if|else|let|when|try|catch|until|#if|:|::|<:|case|as|(n|N)one|unknown|\\->|=>|&|\\||string|boolean|integer|float)(?=,|:|\\||\\(|\\)|\\s|@|\\[|\\]|{|}|\\.|$)",
                     "name": "keyword.control.cl"
                 }
             ]
