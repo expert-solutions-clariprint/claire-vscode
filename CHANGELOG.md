@@ -8,6 +8,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 - None
 
+## [v0.1.2]
+
+- Fix the misleading `class` snippet prefix: use `<:` (or `classdef`) instead, since `class` is not a CLAIRE keyword.
+
 ## [v0.1.1]
 
 - Add `claire.executablePath` setting to use a custom Claire executable.

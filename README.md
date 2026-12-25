@@ -101,7 +101,9 @@ claire
 
 Type one of the following prefixes in a `.cl` file and press `Tab`:
 
-`class`, `method`, `rule`, `for`, `let`, `if`, `exists`, `some`, `printf`, `branch`, `try`, `store`.
+`<:` (or `classdef`), `method`, `rule`, `for`, `let`, `if`, `exists`, `some`, `printf`, `branch`, `try`, `store`.
+
+Snippet prefixes are only triggers and are replaced when the snippet is inserted. For example, `<:` expands to `Name <: thing(slot:integer = 0)` — there is no `class` keyword in CLAIRE.
 
 ## Prerequisites
 
@@ -150,3 +152,7 @@ Minor updates.
 
 - Add `claire.executablePath` setting to use a custom Claire executable.
 - Add extension integration tests and a GitHub Actions publish workflow.
+
+### 0.1.2
+
+- Fix the misleading `class` snippet prefix: use `<:` (or `classdef`) instead, since `class` is not a CLAIRE keyword.

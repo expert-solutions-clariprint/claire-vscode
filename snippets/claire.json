@@ -1,10 +1,10 @@
 {
   "Class definition": {
-    "prefix": "class",
+    "prefix": ["<:", "classdef"],
     "body": [
-      "${1:Name} <: ${2:object}(${3:slot}:${4:integer} = ${5:0})"
+      "${1:Name} <: ${2:thing}(${3:slot}:${4:integer} = ${5:0})"
     ],
-    "description": "Define a CLAIRE class"
+    "description": "Define a CLAIRE class: Name <: thing(slot:integer = 0)"
   },
   "Method definition": {
     "prefix": "method",
