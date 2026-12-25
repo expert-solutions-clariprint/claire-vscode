@@ -2,7 +2,7 @@
   "name": "claire-language",
   "displayName": "claire",
   "description": "Claire Language Support",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "license": "MIT",
   "icon": "media/icon.png",
   "publisher": "EXPERT-SOLUTIONS-SARL",
@@ -74,6 +74,10 @@
       "language": "claire",
       "scopeName": "source.claire",
       "path": "./syntaxes/claire.tmLanguage.json"
+    }],
+    "jsonValidation": [{
+      "fileMatch": ["**/claire.project.json"],
+      "url": "./schemas/claire.project.schema.json"
     }]
   }
 }

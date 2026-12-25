@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Claire project",
+  "description": "Project file used by the Claire VS Code extension (Claire: build project).",
+  "type": "object",
+  "properties": {
+    "env": {
+      "type": "object",
+      "description": "Environment variables exported before building the modules.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "command-options": {
+      "type": "string",
+      "description": "Extra command-line options passed to claire for every module (for example \"-s 8 0 -v 2\")."
+    },
+    "modules": {
+      "type": "array",
+      "description": "Modules to build, in order.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Module name."
+          },
+          "path": {
+            "type": "string",
+            "description": "Directory of the module, relative to the project file (defaults to the module name)."
+          },
+          "lib": {
+            "type": "boolean",
+            "description": "Build as a library (-cls -ov -publish) instead of an executable (-cm).",
+            "default": false
+          }
+        },
+        "required": ["name"]
+      }
+    }
+  }
+}
