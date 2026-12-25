@@ -1,0 +1,90 @@
+{
+  "Class definition": {
+    "prefix": "class",
+    "body": [
+      "${1:Name} <: ${2:object}(${3:slot}:${4:integer} = ${5:0})"
+    ],
+    "description": "Define a CLAIRE class"
+  },
+  "Method definition": {
+    "prefix": "method",
+    "body": [
+      "[${1:name}(${2:x}:${3:integer}) : ${4:void} ->",
+      "  ${5:body}]"
+    ],
+    "description": "Define a CLAIRE method"
+  },
+  "Rule definition": {
+    "prefix": "rule",
+    "body": [
+      "${1:name}(${2:x}:${3:Class}) :: rule(",
+      "  ${4:condition} => ${5:conclusion})"
+    ],
+    "description": "Define a CLAIRE rule"
+  },
+  "For loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:x} in ${2:collection}",
+      "  ${3:body}"
+    ],
+    "description": "Iterate over a collection"
+  },
+  "Let expression": {
+    "prefix": "let",
+    "body": [
+      "let ${1:x} := ${2:value}",
+      "in ${3:body}"
+    ],
+    "description": "Let expression"
+  },
+  "If expression": {
+    "prefix": "if",
+    "body": [
+      "if (${1:condition}) ${2:then} else ${3:else}"
+    ],
+    "description": "Conditional expression"
+  },
+  "Exists expression": {
+    "prefix": "exists",
+    "body": [
+      "exists(${1:x} in ${2:set} | ${3:condition})"
+    ],
+    "description": "Existential quantifier"
+  },
+  "Some expression": {
+    "prefix": "some",
+    "body": [
+      "some(${1:x} in ${2:set} | ${3:condition})"
+    ],
+    "description": "Return an element satisfying a condition"
+  },
+  "Printf call": {
+    "prefix": "printf",
+    "body": [
+      "printf(\"${1:format}\\n\", ${2:args})"
+    ],
+    "description": "Print formatted output"
+  },
+  "Branch": {
+    "prefix": "branch",
+    "body": [
+      "branch((${1:assignments}))"
+    ],
+    "description": "Explore a hypothetical world"
+  },
+  "Try / catch": {
+    "prefix": "try",
+    "body": [
+      "try (${1:expression}) catch ${2:contradiction!} ${3:none}"
+    ],
+    "description": "Try / catch expression"
+  },
+  "Store slot": {
+    "prefix": "store",
+    "body": [
+      "store(${1:slot})"
+    ],
+    "description": "Declare a defeasible slot"
+  }
+}

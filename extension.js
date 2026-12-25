@@ -2,14 +2,14 @@ const vscode = require("vscode");
 const path = require("path");
 const fs = require("fs");
 
-// Update this version when a new Claire release is published on GitHub.
-const CLAIRE_VERSION = "3.8.0";
-const CLAIRE_RELEASE_URL =
-  `https://github.com/expert-solutions-clariprint/Claire/releases/download/v${CLAIRE_VERSION}/xlclaire-v${CLAIRE_VERSION}.tgz`;
-
-function shellQuote(value) {
-  return `'${String(value).replace(/'/g, `'\\''`)}'`;
-}
+const {
+  CLAIRE_TOOLKIT_REPO,
+  shellQuote,
+  findModuleFolder,
+  findProjectFile,
+  buildProjectScript,
+  getInstallScript,
+} = require("./lib/claire");
 
 function getStartFolder(uri) {
   if (uri && typeof uri.fsPath === "string") {
@@ -36,36 +36,14 @@ function getStartFolder(uri) {
   return undefined;
 }
 
-function findParentFile(startPath, filename) {
-  let currentPath = startPath;
-
-  while (true) {
-    const filePath = path.join(currentPath, filename);
-    if (fs.existsSync(filePath)) {
-      return filePath;
-    }
-
-    const parentPath = path.dirname(currentPath);
-    if (parentPath === currentPath) {
-      return undefined;
-    }
-
-    currentPath = parentPath;
-  }
-}
-
 function getModuleFolderPath(startPath) {
-  const initPath = findParentFile(startPath, "init.cl");
-  if (!initPath) {
+  const folderPath = findModuleFolder(startPath);
+  if (!folderPath) {
     vscode.window.showErrorMessage("init.cl not found in parent folders.");
     return undefined;
   }
 
-  return path.dirname(initPath);
-}
-
-function findProjectFile(startPath, filename = "claire.project.json") {
-  return findParentFile(startPath, filename);
+  return folderPath;
 }
 
 function runClaireInTerminal(folderPath, args) {
@@ -77,52 +55,66 @@ function runClaireInTerminal(folderPath, args) {
   terminal.sendText(`claire ${args}`, true);
 }
 
-function getInstallCommands(global) {
-  const commands = [
-    "set -e",
-    `url=${shellQuote(CLAIRE_RELEASE_URL)}`,
-    "workdir=$(mktemp -d)",
-    'cd "$workdir"',
-    'curl -fL "$url" -o claire.tgz',
-    "tar -xzf claire.tgz",
-    "src_dir=$(find . -mindepth 1 -maxdepth 1 -type d | head -n 1)",
-    "if [ -z \"$src_dir\" ]; then echo 'No source directory found after extraction.'; exit 1; fi",
-    'cd "$src_dir"',
-  ];
-
-  if (global) {
-    commands.push(
-      "./configure",
-      "make",
-      "sudo make install",
-      "echo ''",
-      "echo 'Claire installed globally (requires sudo password)'"
+function runInstall(global) {
+  if (process.platform === "win32") {
+    vscode.window.showErrorMessage(
+      "Automatic Claire installation is not supported on Windows. Use WSL or install Claire manually: https://claire-language.com/"
     );
-  } else {
-    const versionDir = `$HOME/.local/claire/claire-v${CLAIRE_VERSION}`;
-    commands.push(
-      './configure --prefix="$HOME/.local"',
-      "make",
-      "make install",
-      'mkdir -p "$HOME/.local/bin"',
-      `claire_bin=$(find "${versionDir}" -type f -name 'claire' | head -n 1)`,
-      "if [ -z \"$claire_bin\" ]; then echo 'claire binary not found under $HOME/.local/claire.'; exit 1; fi",
-      'ln -sf "$claire_bin" "$HOME/.local/bin/claire"',
-      "echo ''",
-      "echo 'Claire installed locally in $HOME/.local/bin'",
-      "echo 'Make sure $HOME/.local/bin is in your PATH'"
-    );
+    return;
   }
 
-  return commands;
-}
-
-function runInstall(global) {
   const terminal = vscode.window.createTerminal({
     name: global ? "Claire Install (Global)" : "Claire Install (Local)",
   });
   terminal.show();
-  terminal.sendText(getInstallCommands(global).join(" && "), true);
+  terminal.sendText(
+    `bash -c ${shellQuote(getInstallScript({ global }))}`,
+    true
+  );
+}
+
+function createContextStatusBar(context) {
+  const item = vscode.window.createStatusBarItem(
+    vscode.StatusBarAlignment.Left,
+    100
+  );
+
+  const update = () => {
+    const startFolder = getStartFolder();
+    if (!startFolder) {
+      item.hide();
+      return;
+    }
+
+    const projectFile = findProjectFile(startFolder);
+    if (projectFile) {
+      item.text = `$(beaker) Claire: ${path.basename(path.dirname(projectFile))}`;
+      item.tooltip = `Claire project: ${projectFile}`;
+      item.command = "claire.buildProject";
+      item.show();
+      return;
+    }
+
+    const moduleFolder = findModuleFolder(startFolder);
+    if (moduleFolder) {
+      item.text = `$(book) Claire: ${path.basename(moduleFolder)}`;
+      item.tooltip = `Claire module: ${moduleFolder}`;
+      item.command = "claire.buildExec";
+      item.show();
+      return;
+    }
+
+    item.hide();
+  };
+
+  context.subscriptions.push(
+    item,
+    vscode.window.onDidChangeActiveTextEditor(update),
+    vscode.workspace.onDidOpenTextDocument(update),
+    vscode.workspace.onDidChangeWorkspaceFolders(update)
+  );
+
+  update();
 }
 
 function activate(context) {
@@ -186,6 +178,46 @@ function activate(context) {
     }
   );
 
+  const runFile = vscode.commands.registerCommand(
+    "claire.runFile",
+    async (uri) => {
+      const editor = vscode.window.activeTextEditor;
+      const filePath =
+        uri && typeof uri.fsPath === "string"
+          ? uri.fsPath
+          : editor && editor.document.uri.fsPath;
+
+      if (!filePath) {
+        vscode.window.showErrorMessage("No active Claire file found.");
+        return;
+      }
+
+      if (path.extname(filePath) !== ".cl") {
+        vscode.window.showErrorMessage(
+          "The active file is not a .cl Claire file."
+        );
+        return;
+      }
+
+      if (
+        editor &&
+        editor.document.uri.fsPath === filePath &&
+        editor.document.isDirty
+      ) {
+        const saved = await editor.document.save();
+        if (!saved) {
+          vscode.window.showErrorMessage("Could not save the current file.");
+          return;
+        }
+      }
+
+      runClaireInTerminal(
+        path.dirname(filePath),
+        `-f ${shellQuote(path.basename(filePath))}`
+      );
+    }
+  );
+
   const install = vscode.commands.registerCommand("claire.install", async () => {
     runInstall(false);
   });
@@ -200,9 +232,26 @@ function activate(context) {
   const installToolkit = vscode.commands.registerCommand(
     "claire.installToolkit",
     async () => {
-      vscode.window.showInformationMessage(
-        "Claire: Install Claire Toolkit is declared but not implemented yet."
-      );
+      const folders = vscode.workspace.workspaceFolders;
+      const target = await vscode.window.showOpenDialog({
+        canSelectFiles: false,
+        canSelectFolders: true,
+        canSelectMany: false,
+        openLabel: "Install ClaireToolKit here",
+        defaultUri: folders && folders[0] ? folders[0].uri : undefined,
+        title: "Select the folder where ClaireToolKit should be cloned",
+      });
+
+      if (!target || target.length === 0) {
+        return;
+      }
+
+      const terminal = vscode.window.createTerminal({
+        name: "ClaireToolKit Install",
+        cwd: target[0].fsPath,
+      });
+      terminal.show();
+      terminal.sendText(`git clone ${shellQuote(CLAIRE_TOOLKIT_REPO)}`, true);
     }
   );
 
@@ -230,62 +279,8 @@ function activate(context) {
         const projectContent = fs.readFileSync(projectFilePath, "utf-8");
         const project = JSON.parse(projectContent);
         const projectDir = path.dirname(projectFilePath);
-
-        const commands = [];
-
-        if (project.env && typeof project.env === "object") {
-          for (const [key, value] of Object.entries(project.env)) {
-            if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) {
-              vscode.window.showErrorMessage(
-                `Invalid environment variable name in claire.project.json: "${key}".`
-              );
-              return;
-            }
-            commands.push(`export ${key}=${shellQuote(value)}`);
-          }
-        }
-
-        const buildCommands = [];
-        if (project.modules && Array.isArray(project.modules)) {
-          for (const module of project.modules) {
-            if (
-              !module ||
-              typeof module.name !== "string" ||
-              module.name.length === 0
-            ) {
-              vscode.window.showErrorMessage(
-                'Each module in claire.project.json must have a non-empty "name".'
-              );
-              return;
-            }
-
-            const moduleName = module.name;
-            let args = project["command-options"] || "";
-            const mpath = module.path || moduleName;
-
-            if (module.lib === true) {
-              args += ` -cls -ov -publish`;
-            } else {
-              args += ` -cm `;
-            }
-
-            const moduleDir = path.isAbsolute(mpath)
-              ? mpath
-              : path.join(projectDir, mpath);
-            buildCommands.push(`cd ${shellQuote(moduleDir)}`);
-            buildCommands.push(`claire ${args}`);
-          }
-        }
-
-        if (buildCommands.length === 0) {
-          vscode.window.showErrorMessage(
-            "No modules found in claire.project.json"
-          );
-          return;
-        }
-
         // Chain commands with && so the build stops on the first failure.
-        const script = [...commands, ...buildCommands].join(" && ");
+        const script = buildProjectScript(project, projectDir);
 
         const terminal = vscode.window.createTerminal({
           name: "Claire Build Project",
@@ -305,11 +300,14 @@ function activate(context) {
     buildExec,
     buildLib,
     publishLib,
+    runFile,
     install,
     installGlobal,
     installToolkit,
     buildProject
   );
+
+  createContextStatusBar(context);
 }
 
 function deactivate() {}

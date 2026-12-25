@@ -26,5 +26,15 @@
         ["(", ")"],
         ["\"", "\""],
         ["'", "'"]
+    ],
+    // rules for auto-indent on Enter
+    "onEnterRules": [
+        {
+            "beforeText": "^\\s*//",
+            "action": {
+                "indent": "none",
+                "appendText": "// "
+            }
+        }
     ]
 }

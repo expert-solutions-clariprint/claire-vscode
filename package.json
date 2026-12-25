@@ -2,18 +2,32 @@
   "name": "claire-language",
   "displayName": "claire",
   "description": "Claire Language Support",
-  "version": "0.0.4",
+  "version": "0.1.0",
   "license": "MIT",
   "icon": "media/icon.png",
   "publisher": "EXPERT-SOLUTIONS-SARL",
+  "homepage": "https://claire-language.com/",
+  "bugs": {
+    "url": "https://github.com/expert-solutions-clariprint/claire-vscode/issues"
+  },
+  "keywords": [
+    "claire",
+    "claire4",
+    "xlclaire",
+    "language",
+    "syntax highlighting"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/expert-solutions-clariprint/claire-vscode"
-  },  
+  },
   "galleryBanner": {
     "color": "#1f2937"
   },
   "main": "./extension.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
   "engines": {
     "vscode": "^1.104.0"
   },
@@ -39,6 +53,11 @@
         "title": "Claire: publish module as library"
       },
       {
+        "command": "claire.runFile",
+        "title": "Claire: run current file",
+        "icon": "$(play)"
+      },
+      {
         "command": "claire.install",
         "title": "Claire: install Claire (local)"
       },
@@ -58,9 +77,36 @@
     "menus": {
       "editor/title": [
         {
+          "command": "claire.runFile",
+          "when": "resourceLangId == claire",
+          "group": "navigation@0"
+        },
+        {
           "command": "claire.buildExec",
           "when": "resourceLangId == claire",
           "group": "navigation@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "claire.buildProject",
+          "when": "explorerResourceIsFolder || resourceExtname == .cl",
+          "group": "claire@1"
+        },
+        {
+          "command": "claire.buildExec",
+          "when": "explorerResourceIsFolder || resourceExtname == .cl",
+          "group": "claire@2"
+        },
+        {
+          "command": "claire.buildLib",
+          "when": "explorerResourceIsFolder || resourceExtname == .cl",
+          "group": "claire@3"
+        },
+        {
+          "command": "claire.publishLib",
+          "when": "explorerResourceIsFolder || resourceExtname == .cl",
+          "group": "claire@4"
         }
       ]
     },
@@ -78,6 +124,10 @@
     "jsonValidation": [{
       "fileMatch": ["**/claire.project.json"],
       "url": "./schemas/claire.project.schema.json"
+    }],
+    "snippets": [{
+      "language": "claire",
+      "path": "./snippets/claire.json"
     }]
   }
 }

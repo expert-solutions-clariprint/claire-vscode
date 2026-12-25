@@ -8,6 +8,16 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 - None
 
+## [v0.1.0]
+
+- Add `Claire: run current file` command and Explorer context menus.
+- Add CLAIRE snippets and comment continuation on Enter.
+- Add a status bar item showing the detected Claire module or project.
+- Implement `Claire: install Claire Toolkit` (clones ClaireToolKit).
+- Check prerequisites before installing Claire and wrap the install script in `bash -c`.
+- Refactor pure logic into `lib/claire.js`, add unit tests and a GitHub Actions CI workflow.
+- Add homepage, bugs and keywords metadata to `package.json`.
+
 ## [v0.0.4]
 
 - Add `Claire: build project` command for `claire.project.json` projects.
